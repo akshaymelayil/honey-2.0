@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hala Bee – Pure Honey from Trissur</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+
+.wa-btn{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  background:#25D366;
+  color:#fff;
+  padding:12px 18px;
+  border-radius:50px;
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  font-size:16px;
+  font-weight:700;
+  white-space:nowrap;
+  min-width:145px;
+  box-shadow:0 10px 25px rgba(37,211,102,.28);
+  z-index:9999;
+  transition:all .3s ease;
+}
+
+.wa-btn i{
+  font-size:24px;
+  line-height:1;
+  flex-shrink:0;
+}
+
+.wa-btn span{
+  line-height:1;
+}
+
+.wa-btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 16px 32px rgba(37,211,102,.35);
+}
+
+/* Mobile */
+@media(max-width:768px){
+  .wa-btn{
+    right:14px;
+    bottom:14px;
+    padding:11px 16px;
+    min-width:auto;
+    font-size:15px;
+  }
+
+  .wa-btn i{
+    font-size:22px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-bee">🐝</div>
+  <div class="loader-text">HALA BEE</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/919061774575" class="wa-btn" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+  <span>Order Now</span>
+</a>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav" id="mobNav">
+  <button class="mob-close" onclick="closeMob()">✕</button>
+  <a href="#hero"     onclick="closeMob()">Home</a>
+  <a href="#products" onclick="closeMob()">Our Honey</a>
+  <a href="#why"      onclick="closeMob()">Why Us</a>
+  <a href="#about"    onclick="closeMob()">About</a>
+  <a href="#contact"  onclick="closeMob()">Order Now</a>
+</div>
+
+<!-- COMPONENT CONTAINERS — partials are injected here -->
+<div id="navbar-container"></div>
+<div id="hero-container"></div>
+<div id="why-container"></div>
+<div id="process-container"></div>
+<div id="products-container"></div>
+<div id="testimonials-container"></div>
+<div id="about-container"></div>
+<div id="contact-container"></div>   
+<div id="footer-container"></div>
+
+<!-- loader.js loads partials, then main.js wires everything up -->
+<script src="js/loader.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>

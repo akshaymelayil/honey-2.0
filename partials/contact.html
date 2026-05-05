@@ -1,0 +1,238 @@
+<section id="contact">
+  <span class="sec-label">Get in Touch</span>
+  <h2 class="sec-title">Order Your <em>Honey</em> Today</h2>
+  <p class="sec-desc">Fresh honey delivered to your doorstep across Kerala.</p>
+
+  <div class="contact-grid">
+
+    <!-- LEFT SIDE: Contact Info -->
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:30px;font-weight:800;margin-bottom:12px;">
+        We'd Love to Hear<br>from You 🍯
+      </h3>
+
+      <p style="color:#777;font-size:14px;margin-bottom:25px;">
+        Have a question or want to place an order? Reach out through any channel.
+      </p>
+
+      <div class="c-items">
+        <a href="tel:+919061774575" class="c-item">
+          <div class="c-icon">📞</div>
+          <div>
+            <div class="c-lbl">Call Us</div>
+            <div class="c-val">+91 9061 774 575</div>
+          </div>
+        </a>
+
+        <a href="https://wa.me/919061774575" class="c-item" target="_blank">
+          <div class="c-icon">💬</div>
+          <div>
+            <div class="c-lbl">WhatsApp</div>
+            <div class="c-val">+91 9061 774 575</div>
+          </div>
+        </a>
+
+        <a href="https://www.halabee.com" class="c-item" target="_blank">
+          <div class="c-icon">🌐</div>
+          <div>
+            <div class="c-lbl">Website</div>
+            <div class="c-val">www.halabee.com</div>
+          </div>
+        </a>
+
+        <div class="c-item">
+          <div class="c-icon">📍</div>
+          <div>
+            <div class="c-lbl">Location</div>
+            <div class="c-val">Chavakkad, Thrissur, Kerala</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE: ORDER FORM -->
+    <!-- Added id="orderForm" here so JavaScript can reset it -->
+    <form class="o-form" id="orderForm">
+      <div class="o-form-title">🍯 Place Your Order</div>
+
+      <div class="fg">
+        <label>Your Name</label>
+        <input type="text" id="fn" placeholder="Your full name">
+      </div>
+
+      <div class="fg">
+        <label>Phone Number</label>
+        <input type="tel" id="fp" placeholder="10 digit number">
+      </div>
+
+      <div class="fg">
+        <label>Select Product</label>
+        <select id="ft">
+          <option value="">Choose a product...</option>
+
+          <!-- 🐝 RAW HONEY -->
+          <optgroup label="🐝 Raw Honey">
+            <option value="Farm Honey - ₹250">Farm Honey (നാടൻ തേൻ)</option>
+            <option value="Wild Forest Honey - ₹300">Wild Forest Honey (കാട്ടുതേൻ)</option>
+            <option value="Stingless Bee Honey - ₹700">Stingless Bee Honey (ചെറുതേൻ)</option>
+          </optgroup>
+
+          <!-- 🍯 HONEY INFUSIONS -->
+          <optgroup label="🍯 Honey Infusions (250g)">
+            <option value="Honey Gooseberry - ₹280">🫐 Honey Gooseberry – ₹280</option>
+            <option value="Honey Nuts - ₹450">🥜 Honey Nuts – ₹450</option>
+            <option value="Honey Fig - ₹380">🫒 Honey Fig – ₹380</option>
+            <option value="Tulasi Honey - ₹380">🌿 Tulasi Honey – ₹380</option>
+            <option value="Ginger Honey - ₹360">🫚 Ginger Honey – ₹360</option>
+            <option value="Garlic Honey - ₹360">🧄 Garlic Honey – ₹360</option>
+            <option value="Pepper Honey - ₹370">🌶️ Pepper Honey – ₹370</option>
+          </optgroup>
+
+          <!-- 🐝 BEE CARE PRODUCTS -->
+          <optgroup label="🐝 Bee-Care Products">
+            <option value="Pure Beeswax - ₹180 (100g)">🐝 Pure Beeswax – ₹180 / 100g</option>
+            <option value="Beeswax Lip Balm - ₹120 (5g)">💄 Lip Balm – ₹120 / 5g</option>
+            <option value="Honey Soap - ₹180 (100g)">🧼 Honey Soap – ₹180 / 100g</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="fg">
+        <label>Quantity / Size</label>
+        <select id="fs">
+          <option value="">Choose size...</option>
+          <option>25ml</option>
+          <option>50ml</option>
+          <option>100ml</option>
+          <option>200ml</option>
+          <option>500ml</option>
+          <option>1 Litre</option>
+          <option>5 Litres</option>
+        </select>
+      </div>
+
+      <div class="fg">
+        <label>Delivery Address</label>
+        <textarea id="fa" placeholder="Full address with pincode"></textarea>
+      </div>
+
+      <div class="fg">
+        <label>Note (optional)</label>
+        <input type="text" id="note" placeholder="Special instructions...">
+      </div>
+
+      <!-- Added onclick="submitOrder()" and changed type to "button" -->
+      <button type="button" class="sub-btn" onclick="submitOrder()">🚀 Send Order</button>
+    </form>
+
+  </div>
+</section>
+
+<script>
+/**
+ * Main function to handle order submission
+ */
+function submitOrder() {
+  // Get DOM elements
+  const nameInput = document.getElementById("fn");
+  const phoneInput = document.getElementById("fp");
+  const productSelect = document.getElementById("ft");
+  const sizeSelect = document.getElementById("fs");
+  const addressInput = document.getElementById("fa");
+  const noteInput = document.getElementById("note");
+  const form = document.getElementById("orderForm");
+
+  // Safety check
+  if (!nameInput || !phoneInput || !productSelect || !sizeSelect || !addressInput) {
+    alert("System error: Form fields not found. Please refresh.");
+    return;
+  }
+
+  // Get values
+  const nameVal = nameInput.value.trim();
+  const phoneVal = phoneInput.value.trim();
+  const productVal = productSelect.options[productSelect.selectedIndex].text;
+  const sizeVal = sizeSelect.value;
+  const addressVal = addressInput.value.trim();
+  const noteVal = noteInput.value.trim();
+
+  // Basic Validation
+  if (!nameVal || !phoneVal || !productSelect.value || !sizeVal || !addressVal) {
+    alert("Please fill all required fields before sending.");
+    return;
+  }
+
+  // Phone Validation (Indian format)
+  if (!/^[6-9]\d{9}$/.test(phoneVal)) {
+    alert("Please enter a valid 10-digit phone number.");
+    return;
+  }
+
+  // Construct WhatsApp Message
+  const msg = `🍯 *New Honey Order*
+
+👤 *Name:* ${nameVal}
+📞 *Phone:* ${phoneVal}
+
+🛒 *Product:* ${productVal}
+📦 *Size:* ${sizeVal}
+
+📍 *Address:*
+${addressVal}
+
+📝 *Note:*
+${noteVal || "None"}`;
+
+  const whatsappUrl = `https://wa.me/919061774575?text=${encodeURIComponent(msg)}`;
+
+  // Redirect to WhatsApp
+  window.open(whatsappUrl, "_blank");
+
+  // Show visual feedback
+  showSuccess();
+
+  // Reset the form
+  if (form) form.reset();
+}
+
+/**
+ * Visual feedback for user
+ */
+function showSuccess() {
+  let msgBox = document.getElementById("successMsg");
+
+  if (!msgBox) {
+    msgBox = document.createElement("div");
+    msgBox.id = "successMsg";
+    msgBox.style.cssText = `
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #111;
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      font-size: 14px;
+      z-index: 9999;
+      opacity: 0;
+      transition: 0.4s ease;
+      pointer-events: none;
+    `;
+    msgBox.innerText = "✅ Order request opened in WhatsApp";
+    document.body.appendChild(msgBox);
+  }
+
+  // Trigger animation
+  setTimeout(() => {
+    msgBox.style.opacity = "1";
+    msgBox.style.transform = "translateY(-10px)";
+  }, 100);
+
+  // Hide after 4 seconds
+  setTimeout(() => {
+    msgBox.style.opacity = "0";
+    msgBox.style.transform = "translateY(0px)";
+  }, 4000);
+}
+</script>

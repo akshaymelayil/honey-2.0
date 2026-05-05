@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hala Bee – Products Section</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CSS VARIABLES & RESET
+   ============================================================ */
+:root {
+  --honey: #F5A623;
+  --amber: #FF8C00;
+  --deep:  #C97B00;
+  --dark:  #1A0A00;
+  --cream: #FFF8EE;
+  --brown: #5C2E00;
+  --shadow: rgba(197,120,0,0.3);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--dark); }
+
+/* ============================================================
+   SECTION WRAPPER
+   ============================================================ */
+#products {
+  padding: 100px 5%;
+  position: relative;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+/* Honeycomb background */
+.hc-bg {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='70'%3E%3Cpolygon points='40,3 77,22 77,58 40,68 3,58 3,22' fill='none' stroke='%23C97B00' stroke-width='2'/%3E%3C/svg%3E");
+  background-size: 80px 70px;
+}
+
+/* ============================================================
+   SECTION HEADER
+   ============================================================ */
+.sec-label {
+  font-family: 'Dancing Script', cursive;
+  color: var(--amber); font-size: 22px;
+  display: block; text-align: center; margin-bottom: 10px;
+}
+.sec-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 5vw, 54px); font-weight: 900;
+  text-align: center; line-height: 1.1; margin-bottom: 14px;
+}
+.sec-title em { color: var(--amber); font-style: normal; }
+.sec-desc {
+  text-align: center; color: #777; font-size: 17px;
+  max-width: 560px; margin: 0 auto 70px; line-height: 1.7;
+}
+
+/* ============================================================
+   HONEY TYPES WRAPPER
+   ============================================================ */
+.honey-types {
+  display: flex; flex-direction: column; gap: 60px;
+}
+
+/* ============================================================
+   SINGLE HONEY TYPE BLOCK
+   ============================================================ */
+.htype-block {
+    cursor:pointer;
+  transition:0.3s;
+  display: flex; gap: 50px; align-items: center;
+  background: white; border-radius: 32px;
+  padding: 50px; box-shadow: 0 8px 40px rgba(0,0,0,0.07);
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.htype-block:hover{
+  transform:translateY(-5px);
+}
+.htype-block.visible { opacity: 1; transform: translateY(0); }
+.htype-block:nth-child(2) { transition-delay: 0.15s; }
+.htype-block:nth-child(3) { transition-delay: 0.3s; }
+
+/* Flip layout for 2nd block */
+.htype-block.alt { flex-direction: row-reverse; }
+
+/* HONEY LEFT SIDE IMAGE*/
+.htype-vis{
+  flex:0 0 320px;
+  height:320px;
+  border-radius:28px;
+  background:linear-gradient(135deg,#fff7ea,#ffe6b3);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 18px 40px rgba(0,0,0,.08);
+}
+
+/* top tag */
+.htype-tag{
+  position:absolute;
+  top:18px;
+  left:18px;
+  background:#111;
+  color:#f5a623;
+  padding:7px 14px;
+  border-radius:50px;
+  font-size:11px;
+  font-weight:700;
+  z-index:3;
+}
+
+/* product image */
+.premium-jar{
+  width:350px;
+  height:auto;
+  object-fit:contain;
+  position:relative;
+  z-index:2;
+  filter:drop-shadow(0 20px 30px rgba(0,0,0,.18));
+  animation:jarFloat 4s ease-in-out infinite;
+}
+
+/* floating animation */
+@keyframes jarFloat{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+
+.htype-block.alt { flex-direction: row-reverse; }
+/* Info side */
+.htype-info { flex: 1; }
+.htype-ml {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px; color: var(--amber);
+  letter-spacing: 2px; text-transform: uppercase;
+  display: block; margin-bottom: 6px;
+}
+.htype-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px; font-weight: 900; line-height: 1.1; margin-bottom: 14px;
+}
+.htype-name small {
+  display: block; font-size: 14px; font-weight: 400;
+  color: #999; font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.5px; margin-top: 4px;
+}
+.htype-desc {
+  color: #666; font-size: 15px; line-height: 1.8; margin-bottom: 20px;
+}
+.htype-props{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:12px;
+margin-top:18px;
+text-align:center;
+}
+.htype-prop {
+  background: #FFF3D6; color: var(--brown);
+  font-size: 12px; font-weight: 600;
+  padding: 5px 12px; border-radius: 50px;
+}
+
+/* ============================================================
+   SIZE VARIANTS (for Kaattu & Cheru)
+   ============================================================ */
+.var-label {
+  font-size: 12px; font-weight: 700; color: #aaa;
+  letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px;
+}
+.var-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 24px;
+}
+.var-card {
+  background: #FFFBF2; border: 2px solid #F5EDD8;
+  border-radius: 14px; padding: 12px 8px;
+  text-align: center; cursor: pointer;
+  transition: all 0.3s ease;
+}
+.var-card:hover {
+  background: var(--honey); border-color: var(--honey);
+  transform: translateY(-3px); box-shadow: 0 8px 20px var(--shadow);
+}
+.var-card:hover .var-vol,
+.var-card:hover .var-unit,
+.var-card:hover .var-price { color: white; }
+.var-card.active {
+  background: var(--honey); border-color: var(--amber);
+  box-shadow: 0 6px 18px var(--shadow);
+}
+.var-card.active .var-vol,
+.var-card.active .var-unit,
+.var-card.active .var-price { color: white; }
+.var-vol  { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 900; color: var(--dark); display: block; }
+.var-unit { font-size: 10px; color: #aaa; display: block; margin-bottom: 6px; }
+.var-price{ font-size: 13px; font-weight: 700; color: var(--amber); display: block; }
+
+/* ============================================================
+   ORDER BUTTON
+   ============================================================ */
+.order-btn {
+  margin-top:50px;
+  background: linear-gradient(135deg, var(--honey), var(--amber));
+  color: white; border: none; cursor: pointer;
+  padding: 14px 32px; border-radius: 50px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: all 0.3s;
+  box-shadow: 0 6px 20px var(--shadow);
+}
+
+.order-btn.active{
+background:#f5a623;
+color:#fff;
+cursor:pointer;
+}
+.order-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px var(--shadow); }
+
+/* ============================================================
+   NAADAN THEN — FULL WIDTH BLOCK
+   ============================================================ */
+.htype-block.naadan-block {
+  flex-direction: column;
+  align-items: stretch;
+}
+.naadan-block .htype-info { max-width: 100%; }
+
+/* 5 variety cards grid */
+.naadan-varieties {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-top: 8px;
+  margin-bottom: 24px;
+}
+.nv-card {
+  background: #FFFBF2; border: 2px solid #F5EDD8;
+  border-radius: 20px; padding: 20px 14px;
+  text-align: center; cursor: pointer;
+  position: relative; overflow: hidden;
+  transition: all 0.35s ease;
+}
+/* Hover/selected golden fill */
+.nv-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--honey), var(--amber));
+  opacity: 0;
+  transition: opacity 0.3s;
+  border-radius: 18px;
+}
+.nv-card:hover::before,
+.nv-card.selected::before { opacity: 1; }
+/* Keep text above overlay */
+.nv-card > * { position: relative; z-index: 1; }
+
+.nv-card:hover,
+.nv-card.selected {
+  border-color: transparent;
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px var(--shadow);
+}
+
+/* Text color flips on hover/selected */
+.nv-card:hover .nv-name,  .nv-card.selected .nv-name,
+.nv-card:hover .nv-sub,   .nv-card.selected .nv-sub,
+.nv-card:hover .nv-ben,   .nv-card.selected .nv-ben,
+.nv-card:hover .nv-price, .nv-card.selected .nv-price,
+.nv-card:hover .nv-price span, .nv-card.selected .nv-price span { color: white; }
+
+/* Checkmark badge */
+.nv-badge {
+  display: none;
+  position: absolute; top: 10px; right: 10px;
+  background: white; color: var(--amber);
+  width: 22px; height: 22px; border-radius: 50%;
+  font-size: 12px; font-weight: 800;
+  align-items: center; justify-content: center;
+  z-index: 2; box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+.nv-card.selected .nv-badge { display: flex; }
+
+/* Emoji */
+.nv-emoji {
+  font-size: 42px; display: block;
+  margin-bottom: 10px; line-height: 1;
+  transition: transform 0.3s;
+}
+.nv-card:hover .nv-emoji { transform: scale(1.2) rotate(6deg); }
+
+.nv-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px; font-weight: 700;
+  color: var(--dark); margin-bottom: 3px;
+  transition: color 0.3s;
+}
+.nv-sub {
+  font-size: 11px; color: #aaa;
+  margin-bottom: 8px; transition: color 0.3s;
+}
+.nv-ben {
+  font-size: 11px; color: #888; line-height: 1.5;
+  margin-bottom: 12px; transition: color 0.3s;
+}
+.nv-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; font-weight: 900;
+  color: var(--amber); transition: color 0.3s;
+}
+.nv-price span {
+  font-size: 11px; font-weight: 400;
+  font-family: 'DM Sans', sans-serif;
+  color: #bbb; transition: color 0.3s;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1100px) {
+  .naadan-varieties { grid-template-columns: repeat(3, 1fr); }
+  .var-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 900px) {
+  .htype-block, .htype-block.alt { flex-direction: column; }
+  .htype-vis { flex: none; width: 100%; height: 200px; }
+}
+@media (max-width: 640px) {
+  #products { padding: 70px 4%; }
+  .htype-block { padding: 30px 20px; }
+  .naadan-varieties { grid-template-columns: repeat(2, 1fr); }
+  .var-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 420px) {
+  .naadan-varieties { grid-template-columns: 1fr 1fr; }
+}
+
+/* ============================================================
+   CATEGORY DIVIDER
+   ============================================================ */
+.cat-divider {
+  display: flex; align-items: center; gap: 20px;
+  margin: 10px 0 0;
+}
+.cat-divider-line {
+  flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--honey), transparent);
+}
+.cat-divider-label {
+  font-family: 'Playfair Display', serif;
+  font-size: 12px; font-weight: 700;
+  color: var(--amber); letter-spacing: 3px;
+  text-transform: uppercase; white-space: nowrap;
+  padding: 6px 18px;
+  border: 1.5px solid var(--honey);
+  border-radius: 50px;
+}
+
+/* ============================================================
+   HONEY FOOD PRODUCTS — 3-col grid (Gooseberry, Nuts, Fig)
+   ============================================================ */
+
+   @media (max-width:900px){
+
+.food-block{
+grid-template-columns:1fr;
+}
+
+.food-block .htype-vis{
+position:relative;
+flex-direction:row;
+justify-content:flex-start;
+margin-bottom:10px;
+}
+
+}
+.food-block{
+max-width:1200px;
+margin:auto;
+padding:60px 20px;
+text-align:center;
+}
+
+
+.food-block .htype-vis{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:flex-start;
+position:sticky;
+top:120px;
+}.prod-cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+margin-top:30px;
+}
+
+/* PRODUCT CARD BASE */
+.prod-card{
+background:#FFFBF2;
+border:2px solid #F5EDD8;
+border-radius:20px;
+padding:22px;
+cursor:pointer;
+position:relative;
+overflow:hidden;
+transition:all .35s ease;
+box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+/* GOLDEN HOVER OVERLAY */
+.prod-card::before{
+content:'';
+position:absolute;
+inset:0;
+background:linear-gradient(135deg,var(--honey),var(--amber));
+opacity:0;
+transition:opacity .3s;
+border-radius:18px;
+}
+
+/* SHOW GOLDEN COLOR */
+.prod-card:hover::before,
+.prod-card.active::before{
+opacity:1;
+}
+
+/* KEEP CONTENT ABOVE OVERLAY */
+.prod-card > *{
+position:relative;
+z-index:1;
+}
+
+/* CARD LIFT EFFECT */
+.prod-card:hover,
+.prod-card.active{
+border-color:transparent;
+transform:translateY(-6px);
+box-shadow:0 16px 40px var(--shadow);
+}
+
+/* TEXT COLOR CHANGE */
+.prod-card:hover .pc-name,
+.prod-card:hover .pc-desc,
+.prod-card:hover .pc-price,
+.prod-card:hover .pc-price small,
+.prod-card.active .pc-name,
+.prod-card.active .pc-desc,
+.prod-card.active .pc-price,
+.prod-card.active .pc-price small{
+color:white;
+}
+/* TEXT COLORS ON HOVER */
+.prod-card:hover .pc-name,
+.prod-card:hover .pc-desc,
+.prod-card:hover .pc-price,
+.prod-card:hover .pc-price small{
+color:#fff;
+}
+
+/* TAGS */
+.prod-card:hover .pc-tag{
+background:rgba(255,255,255,0.25);
+color:#fff;
+}
+
+/* BADGE */
+.pc-badge{
+position:absolute;
+top:14px;
+right:14px;
+font-size:10px;
+font-weight:700;
+letter-spacing:1px;
+text-transform:uppercase;
+padding:4px 10px;
+border-radius:50px;
+border:1.5px solid var(--honey);
+color:var(--brown);
+background:#FFF3D6;
+transition:all .3s;
+}
+
+.prod-card:hover .pc-badge{
+background:rgba(255,255,255,0.25);
+color:#fff;
+border-color:rgba(255,255,255,0.5);
+}
+
+/* EMOJI */
+.pc-emoji{
+font-size:28px;
+display:block;
+margin-bottom:8px;
+transition:transform .25s;
+}
+
+.prod-card:hover .pc-emoji{
+transform:scale(1.2) rotate(6deg);
+}
+
+/* NAME */
+.pc-name{
+font-family:'Playfair Display',serif;
+font-size:18px;
+font-weight:700;
+color:var(--dark);
+margin-bottom:8px;
+transition:color .3s;
+}
+
+/* DESCRIPTION */
+.pc-desc{
+font-size:13px;
+color:#888;
+line-height:1.65;
+margin-bottom:14px;
+transition:color .3s;
+}
+
+/* TAGS */
+.pc-tags{
+display:flex;
+flex-wrap:wrap;
+gap:6px;
+justify-content:center;
+margin-bottom:16px;
+}
+
+.pc-tag{
+font-size:10.5px;
+font-weight:600;
+padding:4px 10px;
+border-radius:50px;
+background:#FFF3D6;
+color:var(--brown);
+transition:all .3s;
+}
+
+/* PRICE */
+.pc-price{
+font-family:'Playfair Display',serif;
+font-size:20px;
+font-weight:900;
+color:var(--amber);
+transition:color .3s;
+}
+
+.pc-price small{
+font-size:12px;
+font-weight:400;
+font-family:'DM Sans',sans-serif;
+color:#bbb;
+transition:color .3s;
+}
+/* ============================================================
+   BEE-CARE PRODUCTS — dark theme 2-col (Lip Balm, Soap)
+   ============================================================ */
+/* SECTION BACKGROUND */
+.care-block{
+background:#ffffff;
+padding:70px 20px;
+text-align:center;
+}
+
+.care-block .htype-ml{
+color:var(--amber);
+}
+
+.care-block .htype-name{
+color:var(--dark);
+}
+
+.care-block .htype-name small{
+color:#888;
+}
+
+.care-block .htype-desc{
+color:#666;
+}
+
+.care-block .htype-props{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:10px;
+margin-top:18px;
+}
+
+.care-block .htype-prop{
+background:#FFF3D6;
+color:var(--brown);
+}
+
+.care-block .var-label{
+color:#999;
+}
+
+.care-block .order-btn{
+background:linear-gradient(135deg,var(--honey),var(--amber));
+}
+
+/* CARD GRID */
+.care-cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:24px;
+margin-top:12px;
+margin-bottom:28px;
+}
+
+/* CARD STYLE */
+.care-card{
+background:#FFFBF2;
+border:2px solid #F5EDD8;
+border-radius:22px;
+padding:32px 24px;
+text-align:center;
+position:relative;
+overflow:hidden;
+transition:all .35s ease;
+}
+
+/* GOLDEN HOVER OVERLAY */
+.care-card::before{
+content:'';
+position:absolute;
+inset:0;
+background:linear-gradient(135deg,var(--honey),var(--amber));
+opacity:0;
+transition:opacity .3s;
+border-radius:20px;
+}
+
+.care-card:hover::before{
+opacity:1;
+}
+
+/* KEEP CONTENT ABOVE OVERLAY */
+.care-card > *{
+position:relative;
+z-index:1;
+}
+
+/* CARD HOVER LIFT */
+.care-card:hover{
+border-color:transparent;
+transform:translateY(-7px);
+box-shadow:0 18px 44px rgba(245,166,35,0.35);
+}
+
+/* TEXT COLOR CHANGE */
+.care-card:hover .cc-name,
+.care-card:hover .cc-desc,
+.care-card:hover .cc-price{
+color:white;
+}
+
+.care-card:hover .cc-price small{
+color:rgba(255,255,255,0.8);
+}
+
+.care-card:hover .cc-tag{
+background:rgba(255,255,255,0.22);
+color:white;
+}
+
+.care-card:hover .cc-new{
+background:white;
+color:var(--amber);
+}
+
+/* BADGE */
+.cc-new{
+position:absolute;
+top:14px;
+right:14px;
+background:var(--honey);
+color:var(--dark);
+font-size:9px;
+font-weight:800;
+letter-spacing:1.5px;
+text-transform:uppercase;
+padding:4px 10px;
+border-radius:50px;
+transition:all .3s;
+}
+
+/* EMOJI */
+.cc-emoji{
+font-size:60px;
+display:block;
+margin-bottom:16px;
+line-height:1;
+transition:transform .3s;
+}
+
+.care-card:hover .cc-emoji{
+transform:scale(1.18) rotate(-4deg);
+}
+
+/* TEXT */
+.cc-name{
+font-family:'Playfair Display',serif;
+font-size:21px;
+font-weight:700;
+color:var(--dark);
+margin-bottom:10px;
+transition:color .3s;
+}
+
+.cc-desc{
+font-size:13px;
+color:#777;
+line-height:1.7;
+margin-bottom:16px;
+transition:color .3s;
+}
+
+/* TAGS */
+.cc-tags{
+display:flex;
+flex-wrap:wrap;
+gap:6px;
+justify-content:center;
+margin-bottom:20px;
+}
+
+.cc-tag{
+font-size:10.5px;
+font-weight:600;
+padding:4px 10px;
+border-radius:50px;
+background:#FFF3D6;
+color:var(--brown);
+transition:all .3s;
+}
+
+/* PRICE */
+.cc-price{
+font-family:'Playfair Display',serif;
+font-size:24px;
+font-weight:900;
+color:var(--amber);
+transition:color .3s;
+}
+
+
+
+.cc-price small{
+font-size:12px;
+font-weight:400;
+font-family:'DM Sans',sans-serif;
+color:#aaa;
+transition:color .3s;
+}
+
+/* Extra responsive for new grids */
+@media (max-width: 900px) {
+  .prod-cards { grid-template-columns: 1fr 1fr; }
+  .care-cards { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 540px) {
+  .prod-cards { grid-template-columns: 1fr; }
+  .care-cards { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     PRODUCTS SECTION
+     ============================================================ -->
+<section id="products">
+  <div class="hc-bg"></div>
+
+  <span class="sec-label">Our Full Collection</span>
+  <h2 class="sec-title">Pure Honey &amp; <em>Natural Products</em></h2>
+  <p class="sec-desc">From Kerala's rarest wild honeys to naturally infused foods and handcrafted bee-care products — everything made with love, beeswax and the finest ingredients.</p>
+
+  <div class="honey-types">
+
+<!-- ──────────── 1. KAATTU THEN ──────────── -->
+<div class="htype-block" data-type="kaattu">
+ <div class="htype-vis premium-vis">
+
+  <span class="htype-tag">WILD FOREST</span>
+
+  <img src="images/kattu-hero.webp"
+       class="premium-jar"
+       alt="Kaattu Honey">
+
+</div>
+
+
+  <div class="htype-info">
+
+    <span class="htype-ml">കാട്ടുതേൻ</span>
+
+    <h2 class="htype-name">
+      Kaattu Then
+      <small>Wild Forest Honey</small>
+    </h2>
+
+    <p class="htype-desc">
+      Harvested from wild bee colonies deep in the forests surrounding Kerala.
+      This rare dark honey is packed with powerful medicinal properties,
+      collected from hundreds of wild flowers, herbs and forest trees.
+      Known for its intense, bold flavour and extraordinary healing benefits.
+    </p>
+
+    <div class="htype-props">
+      <span class="htype-prop">🌲 Wild Forest</span>
+      <span class="htype-prop">💊 Highly Medicinal</span>
+      <span class="htype-prop">🌑 Dark & Bold</span>
+      <span class="htype-prop">🦠 Anti-bacterial</span>
+      <span class="htype-prop">💪 Immunity Booster</span>
+    </div>
+
+    <div class="var-label">Choose Your Size</div>
+
+    <div class="var-grid" id="kv">
+
+      <div class="var-card" onclick="pickVar('kv',this)">
+        <span class="var-vol">250</span>
+        <span class="var-unit">ml</span>
+        <span class="var-price">₹320</span>
+      </div>
+
+      <div class="var-card active" onclick="pickVar('kv',this)">
+        <span class="var-vol">500</span>
+        <span class="var-unit">ml</span>
+        <span class="var-price">₹700</span>
+      </div>
+
+      <div class="var-card" onclick="pickVar('kv',this)">
+        <span class="var-vol">1</span>
+        <span class="var-unit">Litre</span>
+        <span class="var-price">₹1300</span>
+      </div>
+
+    </div>
+
+    <button class="order-btn">🛒 Order Now</button>
+
+  </div>
+
+</div>
+
+<!-- ──────────── 2. NAADAN THEN ──────────── -->
+<div class="htype-block" data-type="naadan">
+
+  <div class="htype-vis">
+
+    <span class="htype-tag">FARM FRESH</span>
+    <img src="images/naadan-hero.webp"
+         class="premium-jar"
+         alt="നാടൻ തേൻ – Naadan Honey"
+         onerror="this.style.display='none'">
+  </div>
+  <div class="htype-info">
+
+    <span class="htype-ml">നാടൻ തേൻ</span>
+
+    <h2 class="htype-name">
+      Naadan Then
+      <small>Country / Farm Honey</small>
+    </h2>
+
+    <p class="htype-desc">
+      Pure farm honey collected from our own apiaries. Light golden,
+      aromatic and smooth — a perfect everyday honey for tea, breakfast and
+      traditional Ayurvedic remedies. Carefully harvested and filtered while
+      preserving its natural nutrients.
+    </p>
+
+    <div class="htype-props">
+      <span class="htype-prop">🌾 Farm Fresh</span>
+      <span class="htype-prop">🍯 Pure & Natural</span>
+      <span class="htype-prop">🌼 Floral Taste</span>
+      <span class="htype-prop">🦠 Anti-bacterial</span>
+      <span class="htype-prop">💪 Energy Booster</span>
+    </div>
+
+    <div class="var-label">Choose Your Size</div>
+
+    <div class="var-grid" id="nv">
+
+      <div class="var-card" onclick="pickVar('nv',this)">
+        <span class="var-vol">100</span>
+        <span class="var-unit">ml</span>
+        <span class="var-price">₹100</span>
+      </div>
+
+      <div class="var-card" onclick="pickVar('nv',this)">
+        <span class="var-vol">250</span>
+        <span class="var-unit">ml</span>
+        <span class="var-price">₹250</span>
+      </div>
+
+      <div class="var-card active" onclick="pickVar('nv',this)">
+        <span class="var-vol">500</span>
+        <span class="var-unit">ml</span>
+        <span class="var-price">₹480</span>
+      </div>
+
+      <div class="var-card" onclick="pickVar('nv',this)">
+        <span class="var-vol">1</span>
+        <span class="var-unit">Litre</span>
+        <span class="var-price">₹900</span>
+      </div>
+
+    </div>
+
+    <button class="order-btn">🛒 Order Now</button>
+
+  </div>
+
+</div>
+
+
+    <!-- ──────────── 3. CHERUTHEN ──────────── -->
+<div class="htype-block" data-type="cheru">
+  <div class="htype-vis">
+
+    <span class="htype-tag">RARE & PRECIOUS</span>
+
+    <img src="images/cheru-hero.webp"
+         class="premium-jar"
+         alt="ചെറുതേൻ – Stingless Bee Honey"
+         onerror="this.style.display='none'">
+
+  </div>
+
+  <!-- INFO SECTION -->
+  <div class="htype-info">
+
+    <span class="htype-ml">ചെറുതേൻ</span>
+
+    <h2 class="htype-name">
+      Cheruthen
+      <small>Stingless Bee Honey</small>
+    </h2>
+
+    <p class="htype-desc">
+      The rarest and most precious honey in Kerala. Produced by tiny
+      stingless bees (Meliponini), this honey has a unique sweet-sour
+      taste and is considered a superfood in Ayurveda. Used for centuries
+      in traditional medicine for eye care, digestive health and as a
+      general tonic. Extremely limited availability.
+    </p>
+
+    <div class="htype-props">
+      <span class="htype-prop">💎 Ultra Rare</span>
+      <span class="htype-prop">🧪 Ayurvedic</span>
+      <span class="htype-prop">👁️ Eye Health</span>
+      <span class="htype-prop">🍋 Sweet-Sour</span>
+      <span class="htype-prop">🌱 Superfood</span>
+    </div>
+
+    <div class="var-label">Choose Your Size</div>
+
+    <div class="var-grid" id="cv">
+
+      <div class="var-card" onclick="pickVar('cv',this)">
+        <span class="var-vol">50</span>
+        <span class="var-unit">ml</span>
+        <span class="var-price">₹250</span>
+      </div>
+
+      <div class="var-card" onclick="pickVar('cv',this)">
+        <span class="var-vol">100</span>
+        <span class="var-unit">ml</span>
+        <span class="var-price">₹450</span>
+      </div>
+
+      <div class="var-card active" onclick="pickVar('cv',this)">
+        <span class="var-vol">250</span>
+        <span class="var-unit">ml</span>
+        <span class="var-price">₹850</span>
+      </div>
+
+      <div class="var-card" onclick="pickVar('cv',this)">
+        <span class="var-vol">500</span>
+        <span class="var-unit">ml</span>
+        <span class="var-price">₹1500</span>
+      </div>
+
+      <div class="var-card" onclick="pickVar('cv',this)">
+        <span class="var-vol">1</span>
+        <span class="var-unit">Litre</span>
+        <span class="var-price">₹3500</span>
+      </div>
+
+    </div>
+
+    <button class="order-btn">🛒 Order Now</button>
+
+  </div>
+
+</div>
+
+
+
+</div><!-- /honey-types -->
+<div class="cat-divider" style="margin:60px 0 50px">
+  <div class="cat-divider-line"></div>
+  <div class="cat-divider-label">🍯 Honey Infused Foods</div>
+  <div class="cat-divider-line"></div>
+</div>
+<!-- ──────────── HONEY FOODS ──────────── -->
+
+<div class="htype-block ">
+
+  <div class="htype-info">
+
+    <span class="htype-ml">Honey Infused Foods</span>
+
+    <h2 class="htype-name">
+      Nature's Best,
+      <small>Sweetened with Pure Honey</small>
+    </h2>
+
+    <p class="htype-desc">
+      Real superfoods — Kerala gooseberry, premium mixed nuts and sun-dried fig — slow-soaked and preserved in our pure Naadan honey. No sugar, no preservatives, no shortcuts.
+    </p>
+
+    <div class="htype-props">
+      <span class="htype-prop">🚫 No Added Sugar</span>
+      <span class="htype-prop">🌿 100% Natural</span>
+      <span class="htype-prop">🎁 Perfect Gift</span>
+      <span class="htype-prop">💪 Superfood</span>
+      <span class="htype-prop">✨ No Preservatives</span>
+    </div>
+
+    <div class="var-label">Choose Your Treat</div>
+
+    <div class="prod-cards">
+
+<div class="prod-card" onclick="window.location.href='foods.html?item=gooseberry'">
+          <span class="pc-emoji">🫐</span>
+        <div class="pc-name">Honey Gooseberry</div>
+        <div class="pc-desc">Fresh Kerala Nellika soaked in raw honey.</div>
+        <div class="pc-price">₹280 <small>/ 250g</small></div>
+      </div>
+
+<div class="prod-card" onclick="window.location.href='foods.html?item=nuts'">
+        <span class="pc-emoji">🥜</span>
+        <div class="pc-name">Honey Nuts</div>
+        <div class="pc-desc">Premium nuts coated in pure honey.</div>
+        <div class="pc-price">₹450 <small>/ 250g</small></div>
+      </div>
+
+<div class="prod-card" onclick="window.location.href='foods.html?item=fig'">
+        <span class="pc-emoji">🫒</span>
+        <div class="pc-name">Honey Fig</div>
+        <div class="pc-desc">Sun-dried figs preserved in honey.</div>
+        <div class="pc-price">₹380 <small>/ 250g</small></div>
+      </div>
+
+<div class="prod-card" onclick="window.location.href='foods.html?item=tulasi'">
+        <span class="pc-emoji">🌿</span>
+        <div class="pc-name">Tulasi Honey</div>
+        <div class="pc-desc">Holy basil infused honey.</div>
+        <div class="pc-price">₹380 <small>/ 250g</small></div>
+      </div>
+
+<div class="prod-card" onclick="window.location.href='foods.html?item=ginger'">
+        <span class="pc-emoji">🫚</span>
+        <div class="pc-name">Ginger Honey</div>
+        <div class="pc-desc">Digestive and warming herbal honey.</div>
+        <div class="pc-price">₹360 <small>/ 250g</small></div>
+      </div>
+
+<div class="prod-card" onclick="window.location.href='foods.html?item=garlic'">
+        <span class="pc-emoji">🧄</span>
+        <div class="pc-name">Garlic Honey</div>
+        <div class="pc-desc">Traditional antibacterial infusion.</div>
+        <div class="pc-price">₹360 <small>/ 250g</small></div>
+      </div>
+
+<div class="prod-card" onclick="window.location.href='foods.html?item=pepper'">
+        <span class="pc-emoji">🌶️</span>
+        <div class="pc-name">Pepper Honey</div>
+        <div class="pc-desc">Kerala spice infused honey.</div>
+        <div class="pc-price">₹370 <small>/ 250g</small></div>
+      </div>
+
+    </div>
+
+    <button class="order-btn" id="foodOrderBtn" disabled>
+      🛒 Select Product to Order
+    </button>
+
+  </div>
+</div>
+
+
+  <div class="cat-divider" style="margin:60px 0 50px">
+    <div class="cat-divider-line"></div>
+    <div class="cat-divider-label">🐝 Bee-Care Products</div>
+    <div class="cat-divider-line"></div>
+  </div>
+<!-- ──────────── 5. BEE-CARE (Lip Balm · Soap) ──────────── -->
+
+<div class="htype-block care-block">
+
+  <div class="htype-info" >
+
+    <span class="htype-ml">Beeswax & Honey Care</span>
+
+    <h2 class="htype-name">
+      Skin Care,
+      <small>From the Hive to Your Hands</small>
+    </h2>
+
+    <p class="htype-desc">
+      Handcrafted using pure beeswax and raw honey straight from our apiaries.
+      Free from parabens, synthetic fragrances and harsh chemicals.
+      Because what's good enough for bees is good enough for your skin.
+    </p>
+
+    <div class="htype-props">
+      <span class="htype-prop">🚫 No Parabens</span>
+      <span class="htype-prop">🌿 All-Natural</span>
+      <span class="htype-prop">🐝 Pure Beeswax</span>
+      <span class="htype-prop">🎁 Gift Ready</span>
+      <span class="htype-prop">💧 Deeply Moisturising</span>
+    </div>
+
+    <div class="var-label" style="margin-top:22px">Our Bee-Care Range</div>
+
+    <div class="care-cards">
+
+<!-- Beeswax -->
+<div class="care-card" onclick="window.location.href='care.html?item=beeswax'">
+  <span class="cc-new">NEW</span>
+  <span class="cc-emoji">🐝</span>
+
+  <div class="cc-name">Pure Beeswax</div>
+
+  <div class="cc-desc">
+    100% natural beeswax collected directly from our apiaries.
+    Ideal for skin care, DIY cosmetics, candles and traditional remedies.
+    Completely pure, chemical-free and naturally aromatic.
+  </div>
+
+  <div class="cc-tags">
+    <span class="cc-tag">🐝 Pure Beeswax</span>
+    <span class="cc-tag">🕯️ Candle Making</span>
+    <span class="cc-tag">🌿 Natural</span>
+    <span class="cc-tag">🧴 Skin Care</span>
+  </div>
+
+  <div class="cc-price">₹180 <small>/ 100g</small></div>
+</div>
+
+
+    <!-- Beeswax Lip Balm -->
+    <div class="care-card" onclick="window.location.href='care.html?item=lipbalm'">
+      <span class="cc-new">NEW</span>
+      <span class="cc-emoji">💄</span>
+
+      <div class="cc-name">Beeswax Lip Balm</div>
+
+      <div class="cc-desc">
+        Ultra-nourishing lip balm made from pure beeswax, raw honey and coconut oil.
+        Helps heal dry and chapped lips while locking in natural moisture.
+      </div>
+
+      <div class="cc-tags">
+        <span class="cc-tag">🍯 Raw Honey</span>
+        <span class="cc-tag">🥥 Coconut Oil</span>
+        <span class="cc-tag">💧 Deep Moisture</span>
+        <span class="cc-tag">🌿 Natural Care</span>
+      </div>
+
+      <div class="cc-price">₹120 <small>/ 5g stick</small></div>
+    </div>
+
+      <!-- Honey Soap -->
+      <div class="care-card" onclick="window.location.href='care.html?item=soap'">
+        <span class="cc-new">NEW</span>
+        <span class="cc-emoji">🧼</span>
+
+        <div class="cc-name">Honey Soap</div>
+
+        <div class="cc-desc">
+          Cold-pressed natural soap bar infused with raw honey, beeswax and Kerala herbs.
+          Deeply cleanses, softens and nourishes skin with every wash.
+          Gentle enough for all skin types including sensitive skin.
+        </div>
+
+        <div class="cc-tags">
+          <span class="cc-tag">🌸 Skin Brightening</span>
+          <span class="cc-tag">🧴 Anti-bacterial</span>
+          <span class="cc-tag">🌿 Cold-Pressed</span>
+          <span class="cc-tag">🫧 All Skin Types</span>
+        </div>
+
+        <div class="cc-price">₹180 <small>/ 100g bar</small></div>
+      </div>
+
+    </div><!-- /care-cards -->
+
+    <button class="order-btn" style="margin-top:45px;">
+      🛒 Order Bee-Care Products
+    </button>
+
+  </div>
+
+</div>
+
+</section>
+
+<!-- /products -->
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* ---------- Scroll-reveal for blocks ---------- */
+var obs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.htype-block').forEach(function(el) { obs.observe(el); });
+
+/* ---------- Size picker (Kaattu & Cheru) ---------- */
+function pickVar(gridId, card) {
+  document.querySelectorAll('#' + gridId + ' .var-card').forEach(function(c) {
+    c.classList.remove('active');
+  });
+  card.classList.add('active');
+}
+
+/* ---------- Naadan variety picker ---------- */
+function pickNaadan(card, name, emoji) {
+  // deselect all
+  document.querySelectorAll('.nv-card').forEach(function(c) {
+    c.classList.remove('selected');
+  });
+  // select clicked
+  card.classList.add('selected');
+
+  // update order button
+  var btn = document.getElementById('naadanBtn');
+  btn.disabled = false;
+  btn.style.opacity = '1';
+  btn.style.cursor = 'pointer';
+  btn.innerHTML = '🛒 Order ' + emoji + ' ' + name;
+
+  // ripple feedback
+  card.style.transform = 'translateY(-8px) scale(1.02)';
+  setTimeout(function() {
+    card.style.transform = '';
+  }, 180);
+}
+
+
+
+
+
+</script>
+
+</body>
+</html>

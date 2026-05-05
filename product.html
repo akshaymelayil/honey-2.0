@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Honey | Hala Bee</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+body{margin:0;background:linear-gradient(135deg,#FFF8EE,#FFE9B8);font-family:'DM Sans',sans-serif;}
+.product-page{max-width:1100px;margin:auto;padding:60px 20px;}
+.hero-img{margin:60px 0;}
+.hero-img img{width:100%;border-radius:25px;}
+.center-content{text-align:center;max-width:750px;margin:auto;}
+.product-title{font-family:'Playfair Display';font-size:44px;font-weight:900;}
+.product-desc{color:#555;margin:15px 0;}
+.product-long{color:#666;line-height:1.8;}
+.product-benefits{margin-top:25px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;}
+.product-benefits span{background:#FFD86F;padding:8px 14px;border-radius:50px;}
+.gallery{margin-top:70px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;}
+.gallery img{width:100%;border-radius:18px;}
+.order-section{text-align:center;margin:70px 0;}
+.order-btn{background:#FF8C00;color:#fff;padding:16px 35px;border:none;border-radius:50px;}
+</style>
+</head>
+
+<body class="product-page-active">
+    
+<div id="navbar-container"></div>
+
+<div class="product-page">
+
+  <div class="hero-img">
+    <img id="heroImg">
+  </div>
+
+  <div class="center-content">
+    <h1 class="product-title" id="title"></h1>
+    <p class="product-desc" id="desc"></p>
+    <p class="product-long" id="long"></p>
+
+    <div class="product-benefits" id="benefits"></div>
+  </div>
+
+  <div class="gallery" id="gallery"></div>
+
+  <div class="order-section">
+    <button class="order-btn" onclick="orderNow()">🛒 Order Now</button>
+  </div>
+
+</div>
+
+<div id="footer-container"></div>
+
+<script src="js/product-loader.js"></script>
+
+<script>
+
+/* PRODUCT DATA */
+const products = {
+
+  naadan: {
+    title: "Naadan Then 🍯",
+    desc: "Pure farm honey collected from Guruvayoor.",
+    long: "Traditional Kerala honey, smooth, natural and perfect for daily use.",
+    hero: "images/naadan1.webp",
+    gallery: ["images/naadan2.webp","images/naadan4.webp","images/naadan3.webp"],
+    benefits: ["🌾 Farm Fresh","🍯 Pure","💪 Energy","🦠 Anti-bacterial"]
+  },
+
+  kaattu: {
+    title: "Kaattu Then 🌲🍯",
+    desc: "Wild forest honey from natural habitats.",
+    long: "Darker, richer honey with strong medicinal properties.",
+    hero: "images/kaattu1.webp",
+    gallery: ["images/kaattu2.webp","images/kaattu3.webp","images/kaattu4.webp"],
+    benefits: ["🌲 Wild","🍯 Raw","💊 Medicinal","🛡️ Immunity"]
+  },
+
+  cheru: {
+    title: "Cheru Then 🐝🍯",
+    desc: "Stingless bee honey with high medicinal value.",
+    long: "Rare honey used in Ayurveda for immunity and healing.",
+    hero: "images/cheru1.webp",
+    gallery: ["images/cheru3.webp","images/cheru2.webp","images/cheru4.webp"],
+    benefits: ["🐝 Stingless","💊 Medicinal","🌿 Rare","🛡️ Immunity"]
+  }
+
+};
+
+
+/*  LOAD PRODUCT BASED ON URL */
+const params = new URLSearchParams(window.location.search);
+const type = params.get("type") || "naadan";
+
+const data = products[type];
+
+/* FILL CONTENT */
+document.getElementById("title").innerText = data.title;
+document.getElementById("desc").innerText = data.desc;
+document.getElementById("long").innerText = data.long;
+document.getElementById("heroImg").src = data.hero;
+
+/* BENEFITS */
+data.benefits.forEach(b => {
+  const span = document.createElement("span");
+  span.innerText = b;
+  document.getElementById("benefits").appendChild(span);
+});
+
+/* GALLERY */
+data.gallery.forEach(img => {
+  const image = document.createElement("img");
+  image.src = img;
+  document.getElementById("gallery").appendChild(image);
+});
+
+/* ORDER */
+function orderNow(){
+  window.open("https://wa.me/919061774575?text=Hi, I want " + data.title);
+}
+
+</script>
+
+</body>
+</html>

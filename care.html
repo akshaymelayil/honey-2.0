@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bee Care | Hala Bee</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+body{margin:0;background:linear-gradient(135deg,#FFF8EE,#FFE9B8);font-family:'DM Sans',sans-serif;}
+.product-page{max-width:1100px;margin:auto;padding:60px 20px;}
+
+/* SAME MODEL AS product.html */
+.hero-img{
+  max-width:800px;   /* smaller hero image */
+  margin:60px auto;
+}
+
+.hero-img img{
+  width:100%;
+  border-radius:25px;
+}
+
+.center-content{text-align:center;max-width:750px;margin:auto;}
+.product-title{font-family:'Playfair Display';font-size:44px;font-weight:900;}
+.product-desc{color:#555;margin:15px 0;}
+.product-long{color:#666;line-height:1.8;}
+
+.product-benefits{
+  margin-top:25px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+}
+
+.product-benefits span{
+  background:#FFD86F;
+  padding:8px 14px;
+  border-radius:50px;
+}
+
+.gallery{
+  margin-top:70px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+}
+
+.gallery img{
+  width:100%;
+  border-radius:18px;
+}
+
+.order-section{
+  text-align:center;
+  margin:70px 0;
+}
+
+.order-btn{
+  background:#FF8C00;
+  color:#fff;
+  padding:16px 35px;
+  border:none;
+  border-radius:50px;
+}
+</style>
+</head>
+
+<body class="product-page-active">
+
+<div id="navbar-container"></div>
+
+<div class="product-page">
+
+  <!-- HERO -->
+  <div class="hero-img">
+    <img id="heroImg">
+  </div>
+
+  <!-- CONTENT -->
+  <div class="center-content">
+    <h1 class="product-title" id="title"></h1>
+    <p class="product-desc" id="desc"></p>
+    <p class="product-long" id="long"></p>
+
+    <div class="product-benefits" id="benefits"></div>
+  </div>
+
+  <!-- GALLERY -->
+  <div class="gallery" id="gallery"></div>
+
+  <!-- ORDER -->
+  <div class="order-section">
+    <button class="order-btn" onclick="orderNow()">🛒 Order Now</button>
+  </div>
+
+</div>
+
+<div id="footer-container"></div>
+
+<script src="js/product-loader.js"></script>
+
+<script>
+
+/* BEE CARE DATA */
+const care = {
+
+  beeswax: {
+    title: "Pure Beeswax 🐝",
+    desc: "100% natural beeswax from our apiaries.",
+    long: "Collected directly from honeycombs, this pure beeswax is ideal for skincare, DIY cosmetics, candle making, and traditional remedies. Completely chemical-free and naturally aromatic.",
+    hero: "images/beeswax1.webp",
+    gallery: ["images/beeswax2.webp","images/beeswax3.webp"],
+    benefits: ["🐝 Pure","🌿 Natural","🕯️ Candle Making","🧴 Skin Care"]
+  },
+
+  lipbalm: {
+    title: "Beeswax Lip Balm 💄",
+    desc: "Deep moisturizing natural lip care.",
+    long: "Made using beeswax, raw honey and coconut oil. Helps heal dry lips, lock moisture and protect against harsh weather.",
+    hero: "images/lipbalm1.webp",
+    gallery: ["images/lipbalm2.webp","images/lipbalm3.webp"],
+    benefits: ["💧 Moisture","🍯 Honey","🥥 Coconut Oil","🌿 Natural"]
+  },
+
+  soap: {
+    title: "Honey Soap 🧼",
+    desc: "Natural cold-pressed honey soap.",
+    long: "Infused with honey, beeswax and herbal extracts. Gently cleanses, nourishes and brightens skin naturally.",
+    hero: "images/soap1.webp",
+    gallery: ["images/soap2.webp","images/soap3.webp"],
+    benefits: ["🌸 Skin Care","🧴 Anti-bacterial","🌿 Herbal","🫧 Gentle"]
+  }
+
+};
+
+/* LOAD PAGE */
+const params = new URLSearchParams(window.location.search);
+const item = params.get("item") || "beeswax";
+
+const data = care[item];
+
+/* FILL CONTENT */
+document.getElementById("title").innerText = data.title;
+document.getElementById("desc").innerText = data.desc;
+document.getElementById("long").innerText = data.long;
+document.getElementById("heroImg").src = data.hero;
+
+/* BENEFITS */
+data.benefits.forEach(b => {
+  const span = document.createElement("span");
+  span.innerText = b;
+  document.getElementById("benefits").appendChild(span);
+});
+
+/* GALLERY */
+data.gallery.forEach(img => {
+  const image = document.createElement("img");
+  image.src = img;
+  document.getElementById("gallery").appendChild(image);
+});
+
+/* ORDER */
+function orderNow(){
+  window.open("https://wa.me/919061774575?text=Hi, I want " + data.title);
+}
+
+</script>
+
+</body>
+</html>

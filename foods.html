@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Honey Foods | Hala Bee</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+body{margin:0;background:linear-gradient(135deg,#FFF8EE,#FFE9B8);font-family:'DM Sans',sans-serif;}
+.product-page{max-width:1100px;margin:auto;padding:60px 20px;}
+
+.hero-img{
+  max-width:800px;
+  margin:60px auto;
+}
+
+.hero-img img{
+  width:100%;
+  border-radius:25px;
+}
+
+.center-content{text-align:center;max-width:750px;margin:auto;}
+.product-title{font-family:'Playfair Display';font-size:44px;font-weight:900;}
+.product-desc{color:#555;margin:15px 0;}
+.product-long{color:#666;line-height:1.8;}
+
+.product-benefits{
+  margin-top:25px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+}
+
+.product-benefits span{
+  background:#FFD86F;
+  padding:8px 14px;
+  border-radius:50px;
+}
+
+.gallery{
+  margin-top:70px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+}
+
+.gallery img{
+  width:100%;
+  border-radius:18px;
+}
+
+.order-section{
+  text-align:center;
+  margin:70px 0;
+}
+
+.order-btn{
+  background:#FF8C00;
+  color:#fff;
+  padding:16px 35px;
+  border:none;
+  border-radius:50px;
+}
+</style>
+</head>
+
+<body class="product-page-active">
+
+<div id="navbar-container"></div>
+
+<div class="product-page">
+
+  <!-- HERO -->
+  <div class="hero-img">
+    <img id="heroImg">
+  </div>
+
+  <!-- CONTENT -->
+  <div class="center-content">
+    <h1 class="product-title" id="title"></h1>
+    <p class="product-desc" id="desc"></p>
+    <p class="product-long" id="long"></p>
+
+    <div class="product-benefits" id="benefits"></div>
+  </div>
+
+  <!-- GALLERY -->
+  <div class="gallery" id="gallery"></div>
+
+  <!-- ORDER -->
+  <div class="order-section">
+    <button class="order-btn" onclick="orderNow()">🛒 Order Now</button>
+  </div>
+
+</div>
+
+<div id="footer-container"></div>
+
+<script src="js/product-loader.js"></script>
+
+
+<script>
+
+/* FOOD DATA */
+const foods = {
+
+  gooseberry: {
+    title: "Honey Gooseberry 🫐🍯",
+    desc: "Kerala Nellika preserved in pure raw honey.",
+    long: "A premium wellness product made by soaking vitamin-rich gooseberries in natural honey. Popular for boosting immunity, improving digestion and daily energy. Sweet, tangy and highly nutritious.",
+    hero: "images/gooseberry1.webp",
+    benefits: ["💪 Immunity Boost","🌿 Natural","✨ Rich Vitamin C","🚫 No Sugar Added","🍯 Raw Honey"]
+  },
+
+  nuts: {
+    title: "Honey Nuts 🥜🍯",
+    desc: "Premium mixed nuts infused with honey.",
+    long: "Crunchy almonds, cashews and selected nuts coated with natural honey goodness. A luxurious snack rich in healthy fats, protein and energy.",
+    hero: "images/nuts1.webp",
+    benefits: ["🥜 Protein Rich","⚡ Energy","🍯 Natural Sweetness","🌿 Healthy Snack"]
+  },
+
+  fig: {
+    title: "Honey Fig 🍈🍯",
+    desc: "Sun-dried figs soaked in premium honey.",
+    long: "A delicious functional food rich in fiber, minerals and natural sweetness. Ideal for digestion support and healthy snacking.",
+    hero: "images/fig1.webp",
+    benefits: ["🌿 Fiber Rich","💪 Minerals","🍯 Natural","✨ Healthy Snack"]
+  },
+
+  tulasi: {
+    title: "Tulasi Honey 🌿🍯",
+    desc: "Holy basil infused wellness honey.",
+    long: "Prepared with Tulasi extracts and raw honey. Traditionally used for respiratory wellness, immunity support and soothing the throat.",
+    hero: "images/tulasi1.webp",
+    benefits: ["🌿 Herbal","🛡️ Immunity","💊 Ayurvedic","😌 Soothing"]
+  },
+
+  ginger: {
+    title: "Ginger Honey 🫚🍯",
+    desc: "Traditional digestive honey blend.",
+    long: "Natural honey infused with ginger. Supports digestion, relieves cold discomfort and adds warmth to the body.",
+    hero: "images/ginger1.webp",
+    benefits: ["🫚 Digestive","🔥 Warming","💊 Cold Relief","🍯 Natural"]
+  },
+
+  garlic: {
+    title: "Garlic Honey 🧄🍯",
+    desc: "Classic immunity remedy.",
+    long: "A strong traditional blend combining garlic and raw honey. Known for antibacterial support, immunity and heart wellness.",
+    hero: "images/garlic1.webp",
+    benefits: ["🧄 Powerful","💪 Immunity","❤️ Heart Support","🛡️ Natural"]
+  },
+
+  pepper: {
+    title: "Pepper Honey 🌶️🍯",
+    desc: "Kerala pepper infused honey.",
+    long: "Premium black pepper blended with raw honey. Excellent for throat comfort, cold seasons and spicy-sweet taste lovers.",
+    hero: "images/pepper1.webp",
+    benefits: ["🌶️ Spicy","😮‍💨 Throat Relief","🔥 Warming","🍯 Premium"]
+  }
+
+};
+
+/* LOAD PAGE */
+const params = new URLSearchParams(window.location.search);
+const item = params.get("item") || "gooseberry";
+const data = foods[item];
+
+/* CONTENT */
+document.getElementById("title").innerText = data.title;
+document.getElementById("desc").innerText = data.desc;
+document.getElementById("long").innerText = data.long;
+document.getElementById("heroImg").src = data.hero;
+
+/* BENEFITS */
+data.benefits.forEach(b=>{
+  const span=document.createElement("span");
+  span.innerText=b;
+  document.getElementById("benefits").appendChild(span);
+});
+
+/* REMOVE GALLERY COMPLETELY */
+document.getElementById("gallery").style.display="none";
+
+/* ORDER */
+function orderNow(){
+  window.open("https://wa.me/919061774575?text=Hi, I want " + data.title);
+}
+
+</script>
+
+</body>
+</html>
